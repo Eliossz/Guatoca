@@ -708,6 +708,24 @@ body:has(#app-container.in-game-board),
   100% { transform: scale(1); opacity: 1; }
 }
 
+#settings-dialog {
+  width: calc(100% - 32px);
+  margin: auto;
+}
+
+#settings-dialog::backdrop {
+  background: rgba(18, 9, 36, 0.68);
+}
+
+.settings-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-actions button {
+  width: 100%;
+}
+
 .modal-sheet-title {
   font-size: 1.4rem;
   font-weight: 900;

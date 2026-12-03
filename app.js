@@ -848,6 +848,22 @@ function loadCardsDatabase() {
 }
 
 function setupEventListeners() {
+  const settings = document.getElementById('settings-dialog');
+  if (settings) {
+    document.querySelectorAll('[data-action="open-settings"]').forEach(button => {
+      button.addEventListener('click', () => settings.showModal());
+    });
+    const resetEverything = document.getElementById('btn-reset-everything');
+    resetEverything.addEventListener('click', async () => {
+      if (!confirm('¿Reiniciar todo? Se borrarán los jugadores y la partida guardada.')) return;
+      resetEverything.disabled = true;
+      resetEverything.textContent = 'Buscando actualización…';
+      await checkForAppUpdate();
+      clearGameSession();
+      window.location.reload();
+    });
+  }
+
   // Botón Reanudar Partida Guardada (Caché / LocalStorage)
   const resumeBtn = document.getElementById('btn-resume-game');
   if (resumeBtn) {
@@ -879,7 +895,7 @@ function setupEventListeners() {
         control.setAttribute('aria-pressed', String(on));
         control.classList.toggle('is-muted', !on);
         control.title = on ? 'Desactivar sonido' : 'Activar sonido';
-        control.setAttribute('aria-label', control.title);
+        control.textContent = control.title;
       });
     });
   });
@@ -1752,6 +1768,38 @@ function initPwaManager() {
 
   // 7. Programar aviso de invitación suave al entrar
   schedulePwaInvite();
+}
+
+async function checkForAppUpdate() {
+  const serviceWorker = navigator.serviceWorker;
+  if (!serviceWorker) return;
+
+  let timeout;
+  let reloadReady;
+  const activated = new Promise(resolve => {
+    reloadReady = resolve;
+    serviceWorker.addEventListener('controllerchange', reloadReady, { once: true });
+  });
+
+  try {
+    await Promise.race([
+      (async () => {
+        const registration = await serviceWorker.getRegistration();
+        if (!registration) return;
+        await registration.update();
+        registration.waiting?.postMessage({ type: 'SKIP_WAITING' });
+        if (registration.installing || registration.waiting || registration.active?.state === 'activating') {
+          await activated;
+        }
+      })(),
+      new Promise(resolve => { timeout = setTimeout(resolve, 5000); })
+    ]);
+  } catch (error) {
+    console.warn('[PWA] No se pudo buscar una actualización:', error);
+  } finally {
+    clearTimeout(timeout);
+    serviceWorker.removeEventListener('controllerchange', reloadReady);
+  }
 }
 
 function registerServiceWorker() {

@@ -3,7 +3,7 @@
 // Estrategia de caché segura, arranque sin conexión y actualización controlada
 // ==========================================================================
 
-const CACHE_NAME = 'guatoca-v1.3.1';
+const CACHE_NAME = 'guatoca-v1.3.2';
 
 // Recursos críticos y assets esenciales para juego completo offline
 const PRECACHE_ASSETS = [
@@ -60,7 +60,7 @@ self.addEventListener('install', (event) => {
       // Usamos cache.addAll con tolerancia a fallos individuales
       return Promise.allSettled(
         PRECACHE_ASSETS.map((url) =>
-          cache.add(url).catch((err) => {
+          cache.add(new Request(url, { cache: 'reload' })).catch((err) => {
             console.warn(`[SW] No se pudo pre-cachear: ${url}`, err);
           })
         )

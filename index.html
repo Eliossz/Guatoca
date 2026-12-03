@@ -66,7 +66,7 @@
           <span class="pwa-install-icon" aria-hidden="true">📲</span>
           <span class="pwa-install-text">Instalar Guatoca</span>
         </button>
-        <button class="header-btn settings-btn" id="btn-sound-toggle" data-action="toggle-sound" title="Desactivar sonido" aria-pressed="true"><img src="assets/original/icon-settings.png" alt=""></button>
+        <button type="button" class="header-btn settings-btn" data-action="open-settings" aria-label="Configuración" aria-haspopup="dialog"><img src="assets/original/icon-settings.png" alt=""></button>
       </div>
 
       <h1 class="screen-title">¿QUIÉN TOMA HOY?</h1>
@@ -94,7 +94,7 @@
           <span class="pwa-install-icon" aria-hidden="true">📲</span>
           <span class="pwa-install-text">Instalar Guatoca</span>
         </button>
-        <button type="button" class="header-btn settings-btn" id="btn-sound-toggle-choose" data-action="toggle-sound" title="Desactivar sonido" aria-label="Desactivar sonido" aria-pressed="true"><img src="assets/original/icon-settings.png" alt=""></button>
+        <button type="button" class="header-btn settings-btn" data-action="open-settings" aria-label="Configuración" aria-haspopup="dialog"><img src="assets/original/icon-settings.png" alt=""></button>
       </div>
 
       <h1 class="screen-title">¿QUÉ VAMOS A JUGAR?</h1>
@@ -233,6 +233,17 @@
       </section>
     </div>
     <!-- Modal 1: Añadir Nuevo Jugador -->
+    <dialog class="modal-sheet" id="settings-dialog" aria-labelledby="settings-title">
+      <h2 class="modal-sheet-title" id="settings-title">Configuración</h2>
+      <div class="settings-actions">
+        <button type="button" class="btn-modal-action btn-modal-cancel" data-action="toggle-sound" aria-pressed="true">Desactivar sonido</button>
+        <button type="button" class="btn-modal-action btn-modal-confirm" id="btn-reset-everything">Reiniciar todo y actualizar</button>
+        <form method="dialog">
+          <button class="btn-modal-action btn-modal-cancel" autofocus>Cerrar</button>
+        </form>
+      </div>
+    </dialog>
+
     <div class="modal-overlay" id="modal-add-player">
       <div class="modal-sheet player-create-sheet">
         <button type="button" class="player-create-close" id="btn-close-add-player" aria-label="Cerrar">×</button>
