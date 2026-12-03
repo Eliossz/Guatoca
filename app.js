@@ -960,10 +960,6 @@ function setupEventListeners() {
   if (playersGrid && modal) {
     playersGrid.addEventListener('click', (event) => {
       if (!event.target.closest('#btn-add-player-circle')) return;
-      if (STATE.players.length >= 9) {
-        alert('Máximo 9 jugadores');
-        return;
-      }
       modal.classList.add('open');
       input.value = '';
       selectedPlayerAvatarIndex = Math.floor(Math.random() * PLAYER_AVATARS.length);
